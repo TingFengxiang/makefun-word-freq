@@ -3,8 +3,8 @@
 // are only a local-preview fallback.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'fs';
 
-let text;
-let outPath = null;
+let text: string;
+let outPath: string | null = null;
 const inputs = existsSync('/input')
   ? readdirSync('/input').filter((n) => n.endsWith('.in')).sort()
   : [];
@@ -21,7 +21,7 @@ if (inputs.length) {
 
 // Words are lowercase a-z separated by whitespace per the brief, so a
 // plain whitespace split is exact; empty tokens come from edge spacing.
-const counts = new Map();
+const counts = new Map<string, number>();
 for (const word of text.split(/\s+/)) {
   if (word) counts.set(word, (counts.get(word) || 0) + 1);
 }
